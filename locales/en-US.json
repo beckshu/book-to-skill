@@ -1,0 +1,17 @@
+{
+  "displayName": "Book to Skill",
+  "shortDescription": "From book to skill",
+  "longDescription": "Ported from the 39k-star open-source project virgiliojr94/book-to-skill. Turns books and documents (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI) into structured agent skills: named frameworks, mental models, principles, techniques, and anti-patterns, with a master index, chapter files, glossary, pattern library, and decision cheatsheet, packaged as an installable .skill file. Supports full conversion, analyze-only, and update modes.",
+  "developerName": "beckshu",
+  "tryPrompts": [
+    "Turn this PDF book into a skill",
+    "Extract the frameworks from this book",
+    "Fold this new book into my existing skill"
+  ],
+  "skillOverrides": {
+    "book-to-skill": {
+      "displayName": "Book to Skill converter",
+      "description": "Distills books and documents into structured agent skills: frameworks, mental models, chapter index, glossary, and decision cheatsheet"
+    }
+  }
+}

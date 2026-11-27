@@ -1,0 +1,46 @@
+{
+  "name": "book-to-skill",
+  "version": "1.0.0",
+  "description": "把书籍和文档（PDF/EPUB/DOCX/HTML/MD/TXT/RTF/MOBI）蒸馏成结构化、可按需加载的 Agent Skill",
+  "keywords": [
+    "book-to-skill",
+    "书籍蒸馏",
+    "skill",
+    "技能包",
+    "知识提取",
+    "PDF",
+    "EPUB",
+    "框架提取"
+  ],
+  "author": "beckshu",
+  "homepage": "https://github.com/virgiliojr94/book-to-skill",
+  "license": "MIT",
+  "skills": "./skills/",
+  "skillInstructions": "当用户想把一本书或长文档做成可调用的 skill（触发词：把这本书做成 skill、蒸馏这本书、书转技能包、提取书中框架），或要更新已有的书籍 skill 时，加载 book-to-skill 技能并严格按其中的步骤执行。纪律：1) 提取前先确认文件存在且就是用户要的那份；2) 生成前向用户展示成本预估并等确认；3) 交付前必须运行 tools/scan_generated_skill.py 安全扫描，非零退出就停下来给用户审；4) 绝不照抄原文，只提炼框架与决策规则；5) 生成的 skill 写入 /mnt/agents/output/ 并打包为 .skill 交付；6) 脚本一律用 python3 显式调用，不依赖可执行位。",
+  "interface": {
+    "defaultLocale": "zh-CN",
+    "locales": "./locales/",
+    "displayName": "Book to Skill",
+    "shortDescription": "把书变成可调用的技能",
+    "longDescription": "移植自 GitHub 39k 星开源项目 virgiliojr94/book-to-skill。把 PDF、EPUB、DOCX、HTML、Markdown、TXT、RTF、MOBI 等格式的书籍和文档转换成结构化的 Agent Skill：提取命名框架、思维模型、原则、方法与反模式，自动生成主索引、章节文件、术语表、模式库和决策速查表，并打包为 .skill 交付。支持完整转换、仅分析、更新合并三种模式，大书采用程序化切片读取控制成本。",
+    "developerName": "beckshu",
+    "websiteURL": "https://github.com/virgiliojr94/book-to-skill",
+    "iconUrl": "https://raw.githubusercontent.com/virgiliojr94/book-to-skill/master/docs/assets/booklin.png",
+    "category": "PRODUCTIVITY",
+    "brandColor": {
+      "light": "#985FFB",
+      "dark": "#C87CF8"
+    },
+    "tryPrompts": [
+      "把我上传的这本书做成一个 skill",
+      "只分析这本 PDF，先提取书中的框架",
+      "把这本新书合并进已有的书籍 skill"
+    ],
+    "skillOverrides": {
+      "book-to-skill": {
+        "displayName": "Book to Skill 转换器",
+        "description": "把书籍/文档蒸馏成结构化的 Agent Skill：框架、思维模型、章节索引、术语表与决策速查"
+      }
+    }
+  }
+}
